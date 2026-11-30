@@ -1,0 +1,109 @@
+
+======================================================================
+M1  navigation field
+======================================================================
+B at centre         79.644 mT   theory 79.641 mT
+loop centre error   5.14e-05
+axis worst error    3.93e-05   transverse max 9.2e-18 T
+  n_seg=   25  centre error 8.46e-03
+  n_seg=   50  centre error 2.11e-03
+  n_seg=  100  centre error 5.27e-04
+  n_seg=  200  centre error 1.32e-04
+  n_seg=  400  centre error 3.29e-05
+  n_seg=  800  centre error 8.22e-06
+  n_seg= 1600  centre error 2.06e-06
+uniformity on axis  0.047 %   over 3-D cube 0.249 %
+  figure -> /home/claude/proj/figures/m1_field.png
+  figure -> /home/claude/proj/figures/m1_segments.png
+
+======================================================================
+M2  steering
+======================================================================
+moment              13.00 mA m^2
+|F| uniform field   2.0e-16 N
+torque loop vs mxB  2.03e-04
+|F| real field at (20,0,30) mm  6.53 uN
+  B=  40 mT  reached at 30/45/60/75/90 deg: 10.1, 14.9, 19.4, 23.4, 26.6
+  B=  80 mT  reached at 30/45/60/75/90 deg: 15.2, 22.7, 29.9, 36.8, 43.3
+  B= 160 mT  reached at 30/45/60/75/90 deg: 20.2, 30.3, 40.3, 50.1, 59.9
+  figure -> /home/claude/proj/figures/m2_steering.png
+for <=10 deg error at 60 deg: m|B| >= 5.03 mN m
+  -> field alone   387 mT  (x4.9)
+  -> magnet volume x4.9 at 79.6 mT
+  -> shaft stiffness <= 0.206 mN m/rad (x1/4.9)
+
+======================================================================
+M3  coil budget
+======================================================================
+R per coil          36.28 mOhm  wire 341 m
+P per coil          1451 W   (N*I mistake would give 34.9 MW)
+J                   1.23 A/mm^2
+force between coils 690 N
+convective area     1.394 m^2   dT = 260 K at h = 4.0
+Exercise 4-14       6.86e-04 Ohm
+h needed for dT<=40 K   26 W/m^2K
+parallel-wire estimate x 2 pi a  1208 N  (upper bound, d = a is not << a)
+fixed N=155: J<=4 A/mm^2 needs A >= 50 mm^2; P at 4 A/mm^2 = 4702 W
+  A=  25 mm^2  P=   9403 W  J=8.00 A/mm^2  dT=4293 K
+  A=  50 mm^2  P=   4702 W  J=4.00 A/mm^2  dT=1518 K
+  A= 100 mm^2  P=   2351 W  J=2.00 A/mm^2  dT=537 K
+  A= 162 mm^2  P=   1451 W  J=1.23 A/mm^2  dT=260 K
+  A= 250 mm^2  P=    940 W  J=0.80 A/mm^2  dT=136 K
+  A= 400 mm^2  P=    588 W  J=0.50 A/mm^2  dT=67 K
+  figure -> /home/claude/proj/figures/m3_budget.png
+
+======================================================================
+M4  conduction in tissue
+======================================================================
+Z hemisphere        63.35 Ohm  analytic 60.97  err +3.91%
+power split myo     0.4355  theory 0.4355
+I = 395 mA   P = 9.87 W at 25.0 V
+lesion              400 mm^3
+network vs cell power check 0.0e+00
+uniform blood sphere Z 56.11  analytic 54.00  err +3.91%
+  cells=  6  Z=65.515  err=+0.0746  lesion=379.4 mm^3  (0.1s)
+  cells=  8  Z=62.942  err=+0.0324  lesion=398.5 mm^3  (0.1s)
+  cells= 12  Z=63.353  err=+0.0391  lesion=399.8 mm^3  (0.5s)
+  cells= 16  Z=62.179  err=+0.0199  lesion=409.3 mm^3  (1.0s)
+  cells= 24  Z=62.087  err=+0.0184  lesion=410.8 mm^3  (3.2s)
+  cells= 32  Z=61.596  err=+0.0103  lesion=415.6 mm^3  (8.4s)
+extrapolated Z(h->0) 60.83 Ohm (analytic 60.97),  observed order 1.01
+extrapolated lesion 423 mm^3;  12-cell lesion is 5.4% low
+  depth=0.00 mm  Z=59.34  myo=0.203  lesion=232
+  depth=0.50 mm  Z=60.25  myo=0.254  lesion=273
+  depth=1.00 mm  Z=61.23  myo=0.310  lesion=313
+  depth=1.50 mm  Z=62.26  myo=0.370  lesion=355
+  depth=2.00 mm  Z=63.35  myo=0.435  lesion=400
+  depth=2.50 mm  Z=64.51  myo=0.506  lesion=445
+  depth=3.00 mm  Z=65.72  myo=0.580  lesion=489
+  depth=3.50 mm  Z=67.01  myo=0.662  lesion=535
+  depth=4.00 mm  Z=68.35  myo=0.749  lesion=581
+bounding limits: full sphere in blood 54.0, in myocardium 70.0 Ohm
+  depth 0.5 mm  harmonic Z=60.248  arithmetic Z=60.243  dZ=8.9e-05
+  depth 2.0 mm  harmonic Z=63.353  arithmetic Z=63.353  dZ=0.0e+00
+  depth 3.0 mm  harmonic Z=65.717  arithmetic Z=65.712  dZ=7.7e-05
+  10x contrast: {'harmonic': (86.20842576582268, 0.047431598958820535), 'arithmetic': (86.17694537837102, 0.04790981111732143)}
+omega eps / sigma at 500 kHz: {2000: 0.10302315328221022, 4000: 0.20604630656442044}
+  figure -> /home/claude/proj/figures/m4_conduction.png
+  figure -> /home/claude/proj/figures/m4_refinement.png
+
+======================================================================
+M5  system
+======================================================================
+normal-incidence lesion 370 mm^3; criterion V_min = 90% = 333 mm^3, error bar 5.4%, steepest command 60 deg
+  B=  40 mT  lesion 0/30/60/90 deg: 370 / 354 / 297 / 232
+  B=  80 mT  lesion 0/30/60/90 deg: 370 / 366 / 328 / 276
+  B= 160 mT  lesion 0/30/60/90 deg: 370 / 369 / 354 / 328
+  margin vs field: 40:-53, 60:-31, 80:-23, 100:-10, 120:-7, 140:+1, 160:+1, 180:+6, 200:+3, 240:+12, 300:+15, 400:+15
+  B=  40.0 mT  I=100 A  P=0.37 kW/coil  F=174 N  dT=66 K  h40=7  J=0.62  err60=40.6  depth=0.78  L=297 [281,313]
+  B=  80.0 mT  I=201 A  P=1.46 kW/coil  F=697 N  dT=263 K  h40=26  J=1.24  err60=30.1  depth=1.17  L=328 [310,345]
+  B= 139.7 mT  I=351 A  P=4.47 kW/coil  F=2124 N  dT=801 K  h40=80  J=2.17  err60=21.6  depth=1.40  L=353 [334,372]
+  B= 140.0 mT  I=352 A  P=4.48 kW/coil  F=2133 N  dT=804 K  h40=80  J=2.17  err60=21.6  depth=1.40  L=353 [334,372]
+  B= 160.0 mT  I=402 A  P=5.86 kW/coil  F=2786 N  dT=1050 K  h40=105  J=2.48  err60=19.7  depth=1.44  L=354 [334,373]
+minimum field 140 mT -> design at 140 mT
+  baseline 79.6 mT, shaft k=1.0 mN m/rad: err=30.2 deg  L=328
+  baseline 79.6 mT, shaft k=0.5 mN m/rad: err=19.8 deg  L=354
+  baseline 79.6 mT, shaft k=0.3 mN m/rad: err=13.6 deg  L=365
+  figure -> /home/claude/proj/figures/m5_system.png
+
+all done in 50 s; numbers in results/results.json
