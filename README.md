@@ -1,6 +1,6 @@
 # Magnetically Steered Cardiac Ablation — ECGR 3120 Course Project
 
-Team: NAME 1, NAME 2, NAME 3 · Instructor: Dr. Soumitra R. Joy · Fall 2026
+Team: Miles Anders· Instructor: Dr. Soumitra R. Joy · Fall 2026
 
 This project simulates a remote-navigation catheter system from end to end:
 
