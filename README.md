@@ -51,4 +51,5 @@ The milestone driver scripts from the starter kit (`scripts/m1…m5`) also run.
 | Impedance and power to tissue vs depth | 59 → 68 Ω, 20 % → 75 % |
 | Recommendation | 140 mT (4.5 kW per coil, 2.1 kN, water cooling), or halve the shaft stiffness at the baseline field |
 
-Report: `report/Cardiac_Ablation_Report.pdf` · Video: YOUTUBE LINK
+Report: https://github.com/user-attachments/files/35710910/Cardiac_Ablation_Report.pdf · Video: https://youtu.be/06c1bBw6rjI
+
